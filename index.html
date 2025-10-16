@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Dad Poor Dad - Financial Principles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0a0e27;
+            --secondary-dark: #151933;
+            --accent-gold: #d4af37;
+            --accent-teal: #14b8a6;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(21, 25, 51, 0.7);
+            --border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Principle Cards */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .principle-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .principle-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .principle-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .principle-content {
+            color: var(--text-secondary);
+        }
+
+        .example-box {
+            background: rgba(20, 25, 46, 0.5);
+            border-left: 3px solid var(--accent-teal);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .actionable-advice {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+        }
+
+        /* Infographics Section */
+        .infographics {
+            margin: 4rem 0;
+        }
+
+        .infographic-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .infographic-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+
+        .infographic-card:hover {
+            transform: scale(1.05);
+        }
+
+        .infographic-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .infographic-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-teal);
+        }
+
+        /* Asset vs Liability Visual */
+        .asset-liability-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .asset-box, .liability-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .asset-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.1));
+            border: 2px solid var(--accent-teal);
+        }
+
+        .liability-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            border: 2px solid #ef4444;
+        }
+
+        .flow-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+
+        .asset-box .flow-arrow {
+            right: -20px;
+            color: var(--accent-teal);
+        }
+
+        .liability-box .flow-arrow {
+            left: -20px;
+            color: #ef4444;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 2rem 0;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+            border-radius: 15px;
+            width: 0%;
+            transition: width 2s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Milestones Section */
+        .milestones {
+            margin: 4rem 0;
+        }
+
+        .milestone-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .milestone-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .milestone-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .milestone-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .milestone-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 3px solid var(--primary-dark);
+        }
+
+        /* Summary Section */
+        .summary {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 4rem 0;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .summary h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .key-point {
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .milestone-timeline::before {
+                left: 20px;
+            }
+
+            .milestone-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .milestone-content {
+                width: calc(100% - 40px);
+                margin-left: 40px;
+            }
+
+            .milestone-dot {
+                left: 20px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tab System */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-coins"></i>
+                Rich Dad Poor Dad
+            </div>
+            <ul class="nav-links">
+                <li><a href="#principles">Principles</a></li>
+                <li><a href="#infographics">Infographics</a></li>
+                <li><a href="#milestones">Milestones</a></li>
+                <li><a href="#summary">Summary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Financial Freedom Through Smart Money Principles</h1>
+            <p>Master the core financial lessons from Robert T. Kiyosaki's Rich Dad Poor Dad</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('principles')">Core Principles</button>
+            <button class="tab-button" onclick="showTab('visual')">Visual Guide</button>
+            <button class="tab-button" onclick="showTab('tips')">Final Tips</button>
+        </div>
+
+        <!-- Principles Tab -->
+        <div id="principles" class="tab-content active">
+            <div class="principles-grid">
+                <!-- Principle 1 -->
+                <div class="principle-card fade-in">
+                    <div class="principle-number">1</div>
+                    <h3 class="principle-title">Working for Money vs Money Working for You</h3>
+                    <div class="principle-content">
+                        <p><strong>Working for Money:</strong> Trading time and effort for a paycheck.</p>
+                        <p><strong>Money Working for You:</strong> Building assets that generate passive income.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> An employee earns a salary vs an investor owns rental properties generating monthly rent.
+                        </div>
+                        <div class="actionable-advice">
+                            <strong>Actionable Advice:</strong> Shift mindset to creating assets. Start small with stocks, real estate, or businesses.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 2 -->
+                <div class="principle-card fade-in">
+                    <div class="principle-number">2</div>
+                    <h3 class="principle-title">High Income ≠ Wealth</h3>
+                    <div class="principle-content">
+                        <p>High income doesn't guarantee wealth. True wealth comes from financial education and smart money management.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> A doctor earning $200K with high expenses vs a modest earner who invests wisely.
+                        </div>
+                        <div class="actionable-advice">
+                            <strong>Actionable Advice:</strong> Focus on financial intelligence, live below means, invest the difference.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 3 -->
+                <div class="principle-card fade-in">
+                    <div class="principle-number">3</div>
+                    <h3 class="principle-title">Assets vs Liabilities</h3>
+                    <div class="principle-content">
+                        <p><strong>Assets:</strong> Put money in your pocket (rental properties, stocks, businesses).</p>
+                        <p><strong>Liabilities:</strong> Take money out of your pocket (mortgage, car loans, credit card debt).</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> Your home is often a liability, but a rental property with positive cash flow is an asset.
+                        </div>
+                        <div class="actionable-advice">
+                            <strong>Actionable Advice:</strong> Build assets, avoid liabilities, evaluate purchases wisely.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 4 -->
+                <div class="principle-card fade-in">
+                    <div class="principle-number">4</div>
+                    <h3 class="principle-title">Financial Education Gap</h3>
+                    <div class="principle-content">
+                        <p>Traditional education focuses on academic skills but rarely teaches practical money management.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> Many graduates can solve math problems but don't understand budgeting or investing.
+                        </div>
+                        <div class="actionable-advice">
+                            <strong>Actionable Advice:</strong> Take personal responsibility for financial education. Read books, attend seminars, find mentors.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 5 -->
+                <div class="principle-card fade-in">
+                    <div class="principle-number">5</div>
+                    <h3 class="principle-title">Teaching Kids About Money</h3>
+                    <div class="principle-content">
+                        <p>Financial habits and mindset are formed early. Teaching children about money empowers them for the future.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> Instead of unlimited allowance, teach budgeting, saving, and investing.
+                        </div>
+                        <div class="actionable-advice">
+                            <strong>Actionable Advice:</strong> Use real-life examples, encourage entrepreneurial activities, discuss wants vs needs.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principle 6 -->
+                <div class="principle-card fade-in">
+                    <div class="principle-number">6</div>
+                    <h3 class="principle-title">Financial Milestones</h3>
+                    <div class="principle-content">
+                        <p>Milestones help measure progress, reflect on lessons, and celebrate achievements.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> Setting a goal to save your first $1,000 in investments and celebrating when reached.
+                        </div>
+                        <div class="actionable-advice">
+                            <strong>Actionable Advice:</strong> Set clear goals with deadlines, review progress regularly, celebrate successes.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Guide Tab -->
+        <div id="visual" class="tab-content">
+            <div class="infographics">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent-gold);">Visual Financial Guide</h2>
+                
+                <!-- Asset vs Liability Visual -->
+                <div class="asset-liability-container">
+                    <div class="liability-box">
+                        <i class="fas fa-arrow-down flow-arrow"></i>
+                        <h3 style="color: #ef4444; margin-bottom: 1rem;">Liabilities</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Money OUT of your pocket</p>
+                        <ul style="text-align: left; color: var(--text-secondary);">
+                            <li>Personal residence mortgage</li>
+                            <li>Car loans</li>
+                            <li>Credit card debt</li>
+                            <li>Consumer loans</li>
+                        </ul>
+                    </div>
+                    <div class="asset-box">
+                        <i class="fas fa-arrow-up flow-arrow"></i>
+                        <h3 style="color: var(--accent-teal); margin-bottom: 1rem;">Assets</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Money IN your pocket</p>
+                        <ul style="text-align: left; color: var(--text-secondary);">
+                            <li>Rental properties</li>
+                            <li>Stocks/Bonds</li>
+                            <li>Business ownership</li>
+                            <li>Intellectual property</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Income Flow Visualization -->
+                <div class="infographic-container">
+                    <div class="infographic-card">
+                        <i class="fas fa-briefcase infographic-icon"></i>
+                        <h3 class="infographic-title">Traditional Path</h3>
+                        <p style="color: var(--text-secondary);">Work → Earn → Spend → Repeat</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="25">25%</div>
+                            </div>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Limited by time and effort</p>
+                    </div>
+                    <div class="infographic-card">
+                        <i class="fas fa-chart-line infographic-icon"></i>
+                        <h3 class="infographic-title">Wealth Path</h3>
+                        <p style="color: var(--text-secondary);">Build Assets → Generate Income → Reinvest</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="85">85%</div>
+                            </div>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Unlimited growth potential</p>
+                    </div>
+                </div>
+
+                <!-- Financial Education Components -->
+                <div class="infographic-container">
+                    <div class="infographic-card">
+                        <i class="fas fa-book infographic-icon"></i>
+                        <h3 class="infographic-title">Financial Education</h3>
+                        <ul style="text-align: left; color: var(--text-secondary);">
+                            <li>Budgeting skills</li>
+                            <li>Investment knowledge</li>
+                            <li>Tax understanding</li>
+                            <li>Risk management</li>
+                        </ul>
+                    </div>
+                    <div class="infographic-card">
+                        <i class="fas fa-users infographic-icon"></i>
+                        <h3 class="infographic-title">Support Network</h3>
+                        <ul style="text-align: left; color: var(--text-secondary);">
+                            <li>Financial mentors</li>
+                            <li>Like-minded peers</li>
+                            <li>Professional advisors</li>
+                            <li>Mastermind groups</li>
+                        </ul>
+                    </div>
+                    <div class="infographic-card">
+                        <i class="fas fa-piggy-bank infographic-icon"></i>
+                        <h3 class="infographic-title">Wealth Building</h3>
+                        <ul style="text-align: left; color: var(--text-secondary);">
+                            <li>Consistent saving</li>
+                            <li>Strategic investing</li>
+                            <li>Multiple income streams</li>
+                            <li>Long-term perspective</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Tips Tab -->
+        <div id="tips" class="tab-content">
+            <div class="summary">
+                <h2>Final Tips for Financial Success</h2>
+                <div class="key-points">
+                    <div class="key-point">
+                        <i class="fas fa-rocket" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--accent-teal); margin-bottom: 1rem;">Start Now</h3>
+                        <p style="color: var(--text-secondary);">The earlier you begin, the more time your money has to grow through compound interest.</p>
+                    </div>
+                    <div class="key-point">
+                        <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--accent-teal); margin-bottom: 1rem;">Educate Continuously</h3>
+                        <p style="color: var(--text-secondary);">Financial literacy is a lifelong journey. Stay updated with market trends and strategies.</p>
+                    </div>
+                    <div class="key-point">
+                        <i class="fas fa-calculator" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--accent-teal); margin-bottom: 1rem;">Take Calculated Risks</h3>
+                        <p style="color: var(--text-secondary);">Don't be afraid to invest, but always do your homework and understand the risks involved.</p>
+                    </div>
+                    <div class="key-point">
+                        <i class="fas fa-handshake" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--accent-teal); margin-bottom: 1rem;">Build Your Network</h3>
+                        <p style="color: var(--text-secondary);">Surround yourself with like-minded people who share your financial goals and can offer guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Milestones Section -->
+        <section id="milestones" class="milestones">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem; color: var(--accent-gold);">Financial Journey Milestones</h2>
+            <div class="milestone-timeline">
+                <div class="milestone-item">
+                    <div class="milestone-content">
+                        <h3 style="color: var(--accent-teal);">First $1,000 Saved</h3>
+                        <p style="color: var(--text-secondary);">Build your emergency fund and initial investment capital</p>
+                    </div>
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3 style="color: var(--accent-teal);">First Investment</h3>
+                        <p style="color: var(--text-secondary);">Purchase your first asset - stocks, real estate, or business</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <div class="milestone-content">
+                        <h3 style="color: var(--accent-teal);">Passive Income Starts</h3>
+                        <p style="color: var(--text-secondary);">Your assets begin generating regular income streams</p>
+                    </div>
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3 style="color: var(--accent-teal);">Financial Independence</h3>
+                        <p style="color: var(--text-secondary);">Passive income exceeds your living expenses</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section id="summary" class="summary">
+            <h2>Key Takeaways from Rich Dad Poor Dad</h2>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 2rem;">
+                Robert Kiyosaki's principles encourage a shift from traditional money mindsets to a proactive, educated approach to wealth-building.
+            </p>
+            <div class="key-points">
+                <div class="key-point">
+                    <h3 style="color: var(--accent-teal);">True Wealth Definition</h3>
+                    <p style="color: var(--text-secondary);">Wealth is about how well you manage and grow money, not just how much you earn.</p>
+                </div>
+                <div class="key-point">
+                    <h3 style="color: var(--accent-teal);">Asset Acquisition</h3>
+                    <p style="color: var(--text-secondary);">Focus on building assets that generate passive income for financial freedom.</p>
+                </div>
+                <div class="key-point">
+                    <h3 style="color: var(--accent-teal);">Financial Education</h3>
+                    <p style="color: var(--text-secondary);">Take personal responsibility for learning about money management and investing.</p>
+                </div>
+                <div class="key-point">
+                    <h3 style="color: var(--accent-teal);">Next Generation</h3>
+                    <p style="color: var(--text-secondary);">Teach children financial literacy early for lasting financial success.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: var(--accent-gold); margin-bottom: 1rem;">Start Your Financial Journey Today</h3>
+            <p style="color: var(--text-secondary);">Apply these lessons to build lasting wealth and financial independence</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="color: var(--text-secondary); margin-top: 2rem;">© 2024 Rich Dad Poor Dad Principles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Animate progress bars when visible
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        const progress = bar.getAttribute('data-progress');
+                        setTimeout(() => {
+                            bar.style.width = progress;
+                        }, 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all progress containers
+        document.querySelectorAll('.progress-container').forEach(container => {
+            observer.observe(container);
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        fadeElements.forEach(element => {
+            fadeObserver.observe(element);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
